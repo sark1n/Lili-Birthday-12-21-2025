@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Lili!</title>
+  <style>
+    :root{
+      --bg1:#f7fbff;
+      --bg2:#fff7fb;
+      --card:#ffffffcc;
+      --text:#1f2937;
+      --muted:#4b5563;
+      --border:#e5e7eb;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .12);
+      --radius: 18px;
+      --btn:#111827;
+      --btnText:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(900px 650px at 15% 10%, rgba(255, 214, 239, .45), transparent 60%),
+        radial-gradient(900px 650px at 85% 12%, rgba(186, 230, 253, .55), transparent 60%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .blob{
+      position:fixed;
+      width: 320px;
+      height: 320px;
+      border-radius:999px;
+      filter: blur(28px);
+      opacity:.35;
+      pointer-events:none;
+      z-index:0;
+      animation: float 10s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, rgba(167, 139, 250, .65), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(125, 211, 252, .70), transparent 60%);
+    }
+    .blob.b2{
+      width: 360px; height: 360px;
+      opacity:.28;
+      animation-duration: 12s;
+      background: radial-gradient(circle at 30% 30%, rgba(252, 165, 165, .70), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(134, 239, 172, .65), transparent 60%);
+    }
+    .blob.b1{ left:-120px; top:-80px; }
+    .blob.b2{ right:-150px; top:220px; }
+
+    @keyframes float{
+      0%,100%{ transform: translate(0,0) scale(1); }
+      50%{ transform: translate(20px,-14px) scale(1.02); }
+    }
+
+    .card{
+      width: min(760px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      position:relative;
+      z-index:1;
+      backdrop-filter: blur(10px);
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(30px, 3.6vw, 44px);
+      letter-spacing: -0.02em;
+    }
+
+    /* More space between title and first line */
+    .message{ margin-top: 22px; }
+
+    p{
+      margin: 12px 0;
+      line-height: 1.75;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .sig{
+      margin-top: 14px;
+      color: rgba(31,41,55,.75);
+      font-weight: 600;
+    }
+
+    /* More space between last line and button */
+    .row{
+      margin-top: 28px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    button{
+      cursor:pointer;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 650;
+      background: var(--btn);
+      color: var(--btnText);
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+    }
+    button:hover{ filter: brightness(1.05); }
+    button:active{ transform: translateY(1px); }
+
+    /* Fade-ins */
+    .appear{
+      opacity:0;
+      transform: translateY(14px);
+      animation: in 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+
+    /* Slower fade for the message lines */
+    .line.appear{
+      animation-duration: 2.8s;
+    }
+
+    @keyframes in{
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    /* Timeline (spaced so each line finishes before the next starts) */
+    .t0{ animation-delay: 0.10s; }   /* Title */
+    .t1{ animation-delay: 2.20s; }   /* Line 1 */
+    .t2{ animation-delay: 5.20s; }   /* Line 2 */
+    .t3{ animation-delay: 8.20s; }   /* Line 3 */
+    .t4{ animation-delay: 11.20s; }  /* Line 4 */
+    .t5{ animation-delay: 14.20s; }  /* Line 5 */
+    .t6{ animation-delay: 17.20s; }  /* Line 6 */
+    .t7{ animation-delay: 20.20s; }  /* Signature */
+    .t8{ animation-delay: 23.00s; }  /* Button */
+
+    @media (prefers-reduced-motion: reduce){
+      .blob{ animation: none; }
+      .appear{ opacity:1; transform:none; animation:none; }
+    }
+
+    #confetti{
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events:none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="card">
+    <h1 class="appear t0">Happy Birthday, Lili 🎉</h1>
+
+    <div class="message">
+      <p class="appear line t1">Lili, you are a shining light in this world.</p>
+      <p class="appear line t2">You are funny, kind, and smart.</p>
+      <p class="appear line t3">Your presence makes the people around you happier.</p>
+      <p class="appear line t4">I am so glad to have met you.</p>
+      <p class="appear line t5">I will never forget all the fun times we've had together.</p>
+      <p class="appear line t6">Please never lose your spark.</p>
+      <p class="appear line sig t7">Love, Adam.</p>
+    </div>
+
+    <div class="row appear t8">
+      <button id="btnConfetti">Pop confetti ✨</button>
+    </div>
+  </main>
+
+  <script>
+    // Confetti (simple + pastel)
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [], raf = null;
+
+    function resize(){
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width  = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function pastelColor(){
+      const h = Math.floor(Math.random() * 360);
+      const s = 80 + Math.random() * 10;
+      const l = 72 + Math.random() * 10;
+      return `hsla(${h}, ${s}%, ${l}%, 0.95)`;
+    }
+
+    function burst(){
+      const count = 160;
+      const ox = window.innerWidth / 2;
+      const oy = window.innerHeight / 3;
+
+      for(let i=0; i<count; i++){
+        pieces.push({
+          x: ox + rand(-30, 30),
+          y: oy + rand(-20, 20),
+          vx: rand(-6, 6),
+          vy: rand(-11, -4),
+          g: rand(0.18, 0.30),
+          r: rand(3, 7),
+          a: rand(0, Math.PI * 2),
+          va: rand(-0.20, 0.20),
+          life: Math.floor(rand(75, 125)),
+          color: pastelColor(),
+          shape: Math.random() < 0.25 ? "circle" : "rect"
+        });
+      }
+      if(!raf) animate();
+    }
+
+    function animate(){
+      raf = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      pieces = pieces.filter(p => p.life-- > 0);
+
+      for(const p of pieces){
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.va;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === "circle") {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.r, -p.r/2, p.r*2.3, p.r);
+        }
+        ctx.restore();
+      }
+
+      if(pieces.length === 0){
+        cancelAnimationFrame(raf);
+        raf = null;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function rand(a,b){ return a + Math.random() * (b-a); }
+
+    document.getElementById("btnConfetti").addEventListener("click", burst);
+  </script>
+</body>
+</html>
